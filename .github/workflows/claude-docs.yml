@@ -1,0 +1,19 @@
+name: Claude Docs
+
+on:
+  schedule:
+    # Run at 8am UTC on weekdays (Monday-Friday)
+    # Adjust the hour if you need a different timezone (e.g., 15 for 8am PT, 13 for 8am ET)
+    - cron: '0 8 * * 1-5'
+  workflow_dispatch: # Allow manual triggers
+
+jobs:
+  claude-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
